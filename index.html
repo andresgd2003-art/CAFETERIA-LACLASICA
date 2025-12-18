@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Clásica Cafetería</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'clasica-beige': '#FDFBF5',
+                        'clasica-dark': '#4E443C',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        .menu-item img {
+            transition: transform 0.3s ease-out;
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .hero-text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        #preloader {
+            transition: opacity 0.5s ease-out;
+        }
+
+        .active {
+            color: white;
+            background-color: #4E443C;
+        }
+
+        /* Custom Shape Divider */
+        .custom-shape-divider-bottom-1678886593 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+
+        .custom-shape-divider-bottom-1678886593 svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 60px;
+        }
+
+        .custom-shape-divider-bottom-1678886593 .shape-fill {
+            fill: #FFFFFF;
+        }
+
+        /* Coffee Loader */
+        .coffee-loader {
+            width: 48px;
+            height: 48px;
+            border: 3px solid #4E443C;
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+
+        .coffee-loader::after {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-bottom-color: #D4A373;
+            animation: rotation 0.5s linear infinite reverse;
+        }
+
+        @keyframes rotation {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes blob {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+        }
+
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+    </style>
+</head>
+
+<body class="bg-clasica-beige text-clasica-dark">
+    <div id="preloader"
+        class="fixed top-0 left-0 w-full h-full flex flex-col justify-center items-center bg-clasica-beige z-50">
+        <span class="coffee-loader mb-4"></span>
+        <img class="h-16 w-16 object-cover rounded-full animate-pulse" src="assets/images/logo.png"
+            alt="La Clásica Cafetería">
+    </div>
+    <header class="bg-clasica-beige/80 backdrop-blur-sm sticky top-0 z-10">
+        <nav class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <img class="h-16 w-16 object-cover rounded-full" src="assets/images/logo.png"
+                        alt="La Clásica Cafetería">
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#menu"
+                            class="text-clasica-dark hover:text-white hover:bg-clasica-dark px-3 py-2 rounded-md text-sm font-medium">Menú</a>
+                        <a href="#info"
+                            class="text-clasica-dark hover:text-white hover:bg-clasica-dark px-3 py-2 rounded-md text-sm font-medium">Nosotros</a>
+                        <a href="#mapa"
+                            class="text-clasica-dark hover:text-white hover:bg-clasica-dark px-3 py-2 rounded-md text-sm font-medium">Ubicación</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="hamburger"
+                        class="bg-clasica-dark inline-flex items-center justify-center p-2 rounded-md text-white hover:text-white hover:bg-clasica-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-clasica-dark focus:ring-white"
+                        aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="ti ti-menu-2 text-2xl" id="icon-open"></i>
+                        <i class="ti ti-x text-2xl hidden" id="icon-close"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#menu"
+                    class="text-clasica-dark hover:text-white hover:bg-clasica-dark block px-3 py-2 rounded-md text-base font-medium">Menú</a>
+                <a href="#info"
+                    class="text-clasica-dark hover:text-white hover:bg-clasica-dark block px-3 py-2 rounded-md text-base font-medium">Nosotros</a>
+                <a href="#mapa"
+                    class="text-clasica-dark hover:text-white hover:bg-clasica-dark block px-3 py-2 rounded-md text-base font-medium">Ubicación</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="relative min-h-screen flex items-center justify-center bg-cover bg-center"
+            style="background-image: url('assets/images/foto local.png');">
+            <div class="absolute inset-0 bg-black opacity-25"></div>
+            <div class="relative text-center">
+                <h1
+                    class="hero-title text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl hero-text-shadow">
+                    <span class="block">La Clásica</span>
+                    <span class="block text-white">Cafetería</span>
+                </h1>
+                <p
+                    class="mt-3 max-w-md mx-auto text-base text-white sm:text-lg md:mt-5 md:text-xl md:max-w-3xl hero-text-shadow">
+                    El mejor café de la ciudad, en un ambiente único.
+                </p>
+                <div class="mt-10 max-w-sm mx-auto sm:max-w-none sm:flex sm:justify-center">
+                    <div class="space-y-4 sm:space-y-0 sm:mx-auto sm:inline-grid sm:grid-cols-1 sm:gap-5">
+                        <a href="#menu"
+                            class="group relative inline-flex items-center justify-center px-8 py-3 text-base font-bold text-white transition-all duration-200 bg-clasica-dark font-pj rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 hover:shadow-lg hover:scale-105">
+                            Ver Menú
+                            <i
+                                class="ti ti-arrow-right ml-2 text-xl group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <div class="flex justify-center space-x-4">
+                            <a href="https://www.facebook.com" target="_blank"
+                                class="inline-flex items-center px-4 py-2 border border-white/20 hover:border-white text-sm font-medium rounded-full text-white bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300">
+                                <i class="ti ti-brand-facebook text-xl mr-2"></i>
+                                Facebook
+                            </a>
+                            <a href="https://www.instagram.com" target="_blank"
+                                class="inline-flex items-center px-4 py-2 border border-white/20 hover:border-white text-sm font-medium rounded-full text-white bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300">
+                                <i class="ti ti-brand-instagram text-xl mr-2"></i>
+                                Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="custom-shape-divider-bottom-1678886593">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                    preserveAspectRatio="none">
+                    <path
+                        d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+                        class="shape-fill"></path>
+                </svg>
+            </div>
+        </section>
+
+        <section id="menu" class="py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-extrabold text-clasica-dark text-center">Nuestro Menú</h2>
+                <div class="mt-12 space-y-8 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
+                    <!-- Producto 1 -->
+                    <div
+                        class="menu-item group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col relative">
+                        <div
+                            class="absolute top-4 right-4 z-10 bg-yellow-400 text-clasica-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                            Popular</div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                src="assets/images/expresso.png" alt="Espresso">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3
+                                    class="font-bold text-xl text-clasica-dark group-hover:text-amber-700 transition-colors">
+                                    Espresso</h3>
+                                <span class="text-lg font-bold text-amber-600">$50</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-6 flex-grow">Intenso y aromático, la esencia pura del
+                                café.</p>
+                            <button
+                                class="w-full py-3 bg-gray-50 text-clasica-dark font-semibold rounded-xl hover:bg-clasica-dark hover:text-white transition-all duration-200 flex items-center justify-center gap-2 group/btn open-modal"
+                                data-name="Espresso" data-desc="Intenso y aromático, la esencia pura del café."
+                                data-pairing="Va perfecto con nuestro Croissant de Chocolate para equilibrar la intensidad."
+                                data-image="assets/images/expresso.png">
+                                <i class="ti ti-bulb text-lg group-hover/btn:scale-110 transition-transform"></i>
+                                Ver Recomendación
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Producto 2 -->
+                    <div
+                        class="menu-item group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                src="assets/images/americano.png" alt="Americano">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3
+                                    class="font-bold text-xl text-clasica-dark group-hover:text-amber-700 transition-colors">
+                                    Americano</h3>
+                                <span class="text-lg font-bold text-amber-600">$50</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-6 flex-grow">Un espresso suavizado con agua caliente,
+                                perfecto para disfrutar sin prisa.</p>
+                            <button
+                                class="w-full py-3 bg-gray-50 text-clasica-dark font-semibold rounded-xl hover:bg-clasica-dark hover:text-white transition-all duration-200 flex items-center justify-center gap-2 group/btn open-modal"
+                                data-name="Americano"
+                                data-desc="Un espresso suavizado con agua caliente, perfecto para disfrutar sin prisa."
+                                data-pairing="Ideal con una rebanada de nuestro Cheesecake para una tarde relajada."
+                                data-image="assets/images/americano.png">
+                                <i class="ti ti-bulb text-lg group-hover/btn:scale-110 transition-transform"></i>
+                                Ver Recomendación
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Producto 3 -->
+                    <div
+                        class="menu-item group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col relative">
+                        <div
+                            class="absolute top-4 right-4 z-10 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                            Clásico</div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                src="assets/images/capuccino.png" alt="Cappuccino">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3
+                                    class="font-bold text-xl text-clasica-dark group-hover:text-amber-700 transition-colors">
+                                    Cappuccino</h3>
+                                <span class="text-lg font-bold text-amber-600">$50</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-6 flex-grow">El equilibrio perfecto entre espresso, leche
+                                vaporizada y espuma irresistible.</p>
+                            <button
+                                class="w-full py-3 bg-gray-50 text-clasica-dark font-semibold rounded-xl hover:bg-clasica-dark hover:text-white transition-all duration-200 flex items-center justify-center gap-2 group/btn open-modal"
+                                data-name="Cappuccino"
+                                data-desc="El equilibrio perfecto entre espresso, leche vaporizada y espuma irresistible."
+                                data-pairing="Disfrútalo solo o con una galleta de avena."
+                                data-image="assets/images/capuccino.png">
+                                <i class="ti ti-bulb text-lg group-hover/btn:scale-110 transition-transform"></i>
+                                Ver Recomendación
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Producto 4 -->
+                    <div
+                        class="menu-item group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                src="assets/images/latte.png" alt="Latte Caliente">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3
+                                    class="font-bold text-xl text-clasica-dark group-hover:text-amber-700 transition-colors">
+                                    Latte</h3>
+                                <span class="text-lg font-bold text-amber-600">$50</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-6 flex-grow">Suave y cremoso, con más leche y una ligera
+                                capa de espuma.</p>
+                            <button
+                                class="w-full py-3 bg-gray-50 text-clasica-dark font-semibold rounded-xl hover:bg-clasica-dark hover:text-white transition-all duration-200 flex items-center justify-center gap-2 group/btn open-modal"
+                                data-name="Latte"
+                                data-desc="Suave y cremoso, con más leche y una ligera capa de espuma."
+                                data-pairing="Excelente opción para acompañar un desayuno ligero."
+                                data-image="assets/images/latte.png">
+                                <i class="ti ti-bulb text-lg group-hover/btn:scale-110 transition-transform"></i>
+                                Ver Recomendación
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Producto 5 -->
+                    <div
+                        class="menu-item group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col relative">
+                        <div
+                            class="absolute top-4 right-4 z-10 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                            Refrescante</div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                src="assets/images/cold brew.png" alt="Cold Brew">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3
+                                    class="font-bold text-xl text-clasica-dark group-hover:text-amber-700 transition-colors">
+                                    Cold Brew</h3>
+                                <span class="text-lg font-bold text-amber-600">$50</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-6 flex-grow">Infusionado lentamente en frío para un sabor
+                                suave y naturalmente dulce.</p>
+                            <button
+                                class="w-full py-3 bg-gray-50 text-clasica-dark font-semibold rounded-xl hover:bg-clasica-dark hover:text-white transition-all duration-200 flex items-center justify-center gap-2 group/btn open-modal"
+                                data-name="Cold Brew"
+                                data-desc="Infusionado lentamente en frío para un sabor suave y naturalmente dulce."
+                                data-pairing="Pruébalo con un toque de leche de almendras."
+                                data-image="assets/images/cold brew.png">
+                                <i class="ti ti-bulb text-lg group-hover/btn:scale-110 transition-transform"></i>
+                                Ver Recomendación
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Producto 6 -->
+                    <div
+                        class="menu-item group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                src="assets/images/frappe.png" alt="Frappé">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3
+                                    class="font-bold text-xl text-clasica-dark group-hover:text-amber-700 transition-colors">
+                                    Frappé</h3>
+                                <span class="text-lg font-bold text-amber-600">$50</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-6 flex-grow">Café helado batido y espumoso, la recompensa
+                                perfecta para el calor.</p>
+                            <button
+                                class="w-full py-3 bg-gray-50 text-clasica-dark font-semibold rounded-xl hover:bg-clasica-dark hover:text-white transition-all duration-200 flex items-center justify-center gap-2 group/btn open-modal"
+                                data-name="Frappé"
+                                data-desc="Café helado batido y espumoso, la recompensa perfecta para el calor."
+                                data-pairing="Delicioso como postre por sí mismo."
+                                data-image="assets/images/frappe.png">
+                                <i class="ti ti-bulb text-lg group-hover/btn:scale-110 transition-transform"></i>
+                                Ver Recomendación
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Producto 7 -->
+                    <div
+                        class="menu-item group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col relative">
+                        <div
+                            class="absolute top-4 right-4 z-10 bg-amber-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                            Favorito</div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                src="assets/images/crossaint.png" alt="Croissant con Chocolate">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3
+                                    class="font-bold text-xl text-clasica-dark group-hover:text-amber-700 transition-colors">
+                                    Croissant</h3>
+                                <span class="text-lg font-bold text-amber-600">$50</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-6 flex-grow">Hojaldre mantequilloso recién horneado,
+                                relleno de chocolate fundido.</p>
+                            <button
+                                class="w-full py-3 bg-gray-50 text-clasica-dark font-semibold rounded-xl hover:bg-clasica-dark hover:text-white transition-all duration-200 flex items-center justify-center gap-2 group/btn open-modal"
+                                data-name="Croissant"
+                                data-desc="Hojaldre mantequilloso recién horneado, relleno de chocolate fundido."
+                                data-pairing="El compañero inseparable de un buen Cappuccino."
+                                data-image="assets/images/crossaint.png">
+                                <i class="ti ti-bulb text-lg group-hover/btn:scale-110 transition-transform"></i>
+                                Ver Recomendación
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Producto 8 -->
+                    <div
+                        class="menu-item group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col">
+                        <div class="h-48 overflow-hidden relative">
+                            <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                src="assets/images/cheesecake.png" alt="Cheesecake de Frambuesa">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300">
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3
+                                    class="font-bold text-xl text-clasica-dark group-hover:text-amber-700 transition-colors">
+                                    Cheesecake</h3>
+                                <span class="text-lg font-bold text-amber-600">$50</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-6 flex-grow">Cremoso y decadente, coronado con dulce de
+                                frambuesa artesanal.</p>
+                            <button
+                                class="w-full py-3 bg-gray-50 text-clasica-dark font-semibold rounded-xl hover:bg-clasica-dark hover:text-white transition-all duration-200 flex items-center justify-center gap-2 group/btn open-modal"
+                                data-name="Cheesecake"
+                                data-desc="Cremoso y decadente, coronado con dulce de frambuesa artesanal."
+                                data-pairing="Contrasta maravillosamente con la acidez de un Americano."
+                                data-image="assets/images/cheesecake.png">
+                                <i class="ti ti-bulb text-lg group-hover/btn:scale-110 transition-transform"></i>
+                                Ver Recomendación
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </section>
+
+        <section id="info" class="py-24 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-extrabold text-clasica-dark tracking-tight">Experiencia La Clásica</h2>
+                    <p class="mt-4 text-xl text-gray-500 max-w-2xl mx-auto">Más que una cafetería, un destino para los
+                        sentidos.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+                    <!-- Item 1: Large Image (Spans 2 rows, 1 col) -->
+                    <div
+                        class="bento-item md:row-span-2 relative group overflow-hidden rounded-3xl shadow-lg border border-gray-100">
+                        <img src="assets/images/hero.png" alt="Barista Expert"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end">
+                            <h3 class="text-white text-2xl font-bold mb-2">Maestría Barista</h3>
+                            <p class="text-gray-300 text-sm">Cada taza es preparada con precisión milimétrica por
+                                nuestros expertos apasionados.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Community (Spans 2 cols, 1 row) -->
+                    <div
+                        class="bento-item md:col-span-2 bg-clasica-beige rounded-3xl p-8 shadow-sm flex flex-col md:flex-row items-center justify-between group hover:shadow-md transition-shadow">
+                        <div class="md:w-1/2 mb-6 md:mb-0">
+                            <div class="inline-flex items-center justify-center p-3 bg-white rounded-xl shadow-sm mb-4">
+                                <i class="ti ti-users text-2xl text-amber-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-clasica-dark mb-2">Tu Comunidad</h3>
+                            <p class="text-gray-600">Un espacio diseñado para conectar, trabajar o simplemente
+                                desconectar del mundo.</p>
+                        </div>
+                        <div class="md:w-1/2 h-48 md:h-full relative overflow-hidden rounded-2xl">
+                            <img src="assets/images/fachada.png" alt="Ambiente"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Quality Detail -->
+                    <div
+                        class="bento-item bg-amber-50 rounded-3xl p-8 shadow-sm hover:shadow-md transition-shadow border border-amber-100 flex flex-col justify-center items-center text-center">
+                        <div class="bg-white p-4 rounded-full shadow-sm mb-4">
+                            <i class="ti ti-coffee text-3xl text-amber-700"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-clasica-dark mb-2">Grano 100% Arábica</h3>
+                        <p class="text-sm text-gray-500">Selección premium de altura.</p>
+                    </div>
+
+                    <!-- Item 4: Visit Us (Dark) -->
+                    <div
+                        class="bento-item bg-clasica-dark rounded-3xl p-8 shadow-lg flex flex-col justify-center relative overflow-hidden group">
+                        <!-- Decorative Circle -->
+                        <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-white/10 rounded-full blur-xl">
+                        </div>
+
+                        <h3 class="text-white text-xl font-bold mb-4 flex items-center">
+                            <i class="ti ti-map-pin mr-2 text-amber-500"></i> Visítanos
+                        </h3>
+                        <p class="text-gray-300 mb-1">Av. Siempre Viva 742</p>
+                        <p class="text-amber-500 font-semibold mb-4">Springfield</p>
+                        <div class="text-xs text-gray-400 border-t border-white/10 pt-4">
+                            <p>Lunes - Sábado</p>
+                            <p class="text-white">8:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="py-20 bg-clasica-beige">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-extrabold text-clasica-dark text-center">Lo que dicen nuestros clientes</h2>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Reseña 1 -->
+                    <div class="review-item bg-white rounded-lg shadow-sm p-8">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400 gap-1">
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"El mejor café que he probado en mucho tiempo. El ambiente es
+                            súper acogedor y el personal muy amable. ¡Volveré!"</p>
+                        <p class="mt-4 font-semibold text-right">- Juan Pérez</p>
+                    </div>
+                    <!-- Reseña 2 -->
+                    <div class="review-item bg-white rounded-lg shadow-sm p-8">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400 gap-1">
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star text-gray-300"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"Me encanta el cheesecake de frambuesa. Es el lugar perfecto
+                            para una tarde tranquila con un buen libro."</p>
+                        <p class="mt-4 font-semibold text-right">- María García</p>
+                    </div>
+                    <!-- Reseña 3 -->
+                    <div class="review-item bg-white rounded-lg shadow-sm p-8">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400 gap-1">
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                                <i class="ti ti-star-filled"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"El cold brew es espectacular. Siempre que estoy por la zona,
+                            paso a por uno. ¡100% recomendado!"</p>
+                        <p class="mt-4 font-semibold text-right">- Carlos Rodríguez</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mapa" class="py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-extrabold text-clasica-dark text-center">Encuéntranos</h2>
+                <div class="mt-12">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.225869933624!2d-122.4194155846813!3d37.77492957975815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064d6b8cf3f%3A0x4a501367f076adff!2sSan%20Francisco%20City%20Hall!5e0!3m2!1sen!2sus!4v1678886593559!5m2!1sen!2sus"
+                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-clasica-dark">
+        <div class="max-w-5xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-white">&copy; 2025 La Clásica Cafetería. Todos los derechos reservados.</p>
+            <div class="mt-6 flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="https://www.facebook.com" target="_blank"
+                    class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-clasica-dark bg-clasica-beige hover:bg-white hover:scale-105 transition-all duration-300 shadow-md">
+                    <i class="ti ti-brand-facebook text-xl mr-3"></i>
+                    Síguenos en Facebook
+                </a>
+                <a href="https://www.instagram.com" target="_blank"
+                    class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-clasica-dark bg-clasica-beige hover:bg-white hover:scale-105 transition-all duration-300 shadow-md">
+                    <i class="ti ti-brand-instagram text-xl mr-3"></i>
+                    Síguenos en Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="recommendation-modal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <!-- Background backdrop -->
+        <div class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop">
+        </div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <!-- Modal panel -->
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                    id="modal-panel">
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                        <div class="sm:flex sm:items-start">
+                            <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
+                                <div class="relative h-48 w-full mb-6 rounded-xl overflow-hidden shadow-md">
+                                    <img id="modal-image" src="" alt="Producto" class="w-full h-full object-cover">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                                        <h3 class="text-2xl font-bold leading-6 text-white" id="modal-title">Nombre
+                                            Producto</h3>
+                                    </div>
+                                </div>
+
+                                <div class="mt-2 space-y-4">
+                                    <div class="bg-amber-50 p-4 rounded-lg border border-amber-100">
+                                        <h4
+                                            class="text-sm font-bold text-amber-800 uppercase tracking-wide mb-1 flex items-center">
+                                            <i class="ti ti-info-circle mr-2"></i> Notas de Cata
+                                        </h4>
+                                        <p class="text-sm text-gray-700" id="modal-desc">Descripción del producto...</p>
+                                    </div>
+
+                                    <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+                                        <h4
+                                            class="text-sm font-bold text-green-800 uppercase tracking-wide mb-1 flex items-center">
+                                            <i class="ti ti-thumb-up mr-2"></i> Maridaje Recomendado
+                                        </h4>
+                                        <p class="text-sm text-gray-700 italic" id="modal-pairing">Recomendación de
+                                            maridaje...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-gray-100">
+                        <button type="button"
+                            class="mt-3 inline-flex w-full justify-center rounded-xl bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto transition-colors"
+                            id="close-modal">
+                            Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollToPlugin.min.js"></script>
+
+    <script src="https://unpkg.com/split-type"></script>
+
+    <script src="app.js" defer></script>
+
+</body>
+
+</html>

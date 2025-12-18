@@ -1,0 +1,179 @@
+﻿Ecosistema de Recursos Web Gratuitos y de Código Abierto para el Desarrollo Frontend Moderno: Un Análisis Exhaustivo (2025)
+1. Introducción: El Nuevo Paradigma del Desarrollo Web y la Economía del Código Abierto
+El panorama del desarrollo web en el año 2025 se define por una transición fundamental desde la codificación monolítica y manual hacia una arquitectura modular, basada en componentes reutilizables y sistemas de diseño prefabricados. Esta evolución no solo responde a la necesidad de acelerar los ciclos de desarrollo en un mercado digital cada vez más competitivo, sino también a la madurez de las tecnologías subyacentes del navegador, específicamente HTML5 semántico, CSS3 moderno (con la adopción masiva de Flexbox y Grid) y JavaScript modular.
+En este contexto, los repositorios de recursos web gratuitos han dejado de ser meros almacenes de "código de juguete" para convertirse en infraestructuras críticas que sostienen gran parte de la web moderna. La presente investigación analiza en profundidad los repositorios más influyentes y técnicamente avanzados disponibles en la actualidad, categorizándolos no solo por su tecnología base (Bootstrap, Tailwind, HTML puro, Astro, Svelte), sino por su utilidad estratégica en diferentes fases del desarrollo, desde el prototipado rápido hasta el despliegue de aplicaciones empresariales.
+El análisis revela una bifurcación clara en la oferta de recursos: por un lado, persisten y evolucionan las bibliotecas de plantillas completas ("themes"), ideales para despliegues rápidos de marketing y portafolios; por otro, emerge con fuerza el ecosistema de "micro-interacciones" y componentes atómicos, impulsado por plataformas como CodePen y Uiverse, que permiten a los arquitectos de software ensamblar interfaces de usuario (UI) complejas con una granularidad sin precedentes. Este informe desglosa las implicaciones técnicas, legales y de diseño de utilizar estos recursos, proporcionando una hoja de ruta para el desarrollador moderno que busca maximizar la eficiencia sin comprometer la calidad o la legalidad del producto final.
+________________
+2. Arquitectura de Plantillas HTML5 y CSS3: La Persistencia del Diseño Semántico
+A pesar del auge de los frameworks reactivos y las Single Page Applications (SPA), las plantillas basadas en HTML5 y CSS3 puro continúan constituyendo la columna vertebral de una vasta porción de la web visible. Su relevancia en 2025 no ha disminuido; por el contrario, se ha refinado gracias a la eliminación de dependencias pesadas (como jQuery en muchos casos modernos) y la adopción de variables CSS nativas.
+2.1 HTML5 UP: El Estándar de Oro en Diseño Responsivo y Atribución
+Dentro del ecosistema de plantillas gratuitas, HTML5 UP mantiene una posición hegemónica en términos de calidad de diseño y limpieza de código. Creado y mantenido por el desarrollador conocido como @ajlkn, este repositorio ha establecido un estándar de facto para lo que constituye una plantilla moderna gratuita.1
+Análisis Técnico y Estético
+Las plantillas de HTML5 UP, que incluyen diseños icónicos como Massively, Paradigm Shift, Spectral y Ethereal, se distinguen por una estética que prioriza la tipografía audaz, el uso extensivo de imágenes de fondo de alta resolución y efectos de paralaje implementados de manera performante.2 A diferencia de los temas antiguos que dependían de scripts pesados para la maquetación, estas plantillas utilizan técnicas modernas de CSS3 para el diseño responsivo ("fully responsive"), garantizando una adaptabilidad fluida desde dispositivos móviles hasta monitores de escritorio de alta densidad.
+La estructura del código en HTML5 UP es notable por su organización. Históricamente dependientes de un framework ligero llamado Skel.js, las iteraciones más recientes (2025) han migrado hacia soluciones nativas de CSS Grid y Flexbox, reduciendo la carga técnica y mejorando las métricas de Core Web Vitals. Elementos como menús de navegación complejos, galerías de imágenes tipo "lightbox" y formularios de contacto estilizados vienen pre-integrados, lo que permite a los desarrolladores centrarse en la integración del backend o la personalización del contenido.
+Modelo de Licencia y Sostenibilidad
+Un aspecto crucial de HTML5 UP es su modelo de licenciamiento. Todas las plantillas se distribuyen bajo la licencia Creative Commons Attribution 3.0.2 Este modelo legal tiene implicaciones profundas para el desarrollador:
+1. Libertad de Uso: Permite utilizar las plantillas tanto en proyectos personales como comerciales sin costo alguno.
+2. Modificación: Los desarrolladores tienen total libertad para alterar, desguazar o reconstruir el código base.
+3. El Costo de la Gratuidad: La condición sine qua non es la atribución. El desarrollador debe mantener el crédito al autor original (generalmente en el pie de página). Esta estrategia ha permitido a HTML5 UP mantenerse sostenible mediante la viralidad de su marca, mientras ofrece una opción de pago para aquellos usuarios corporativos que desean eliminar la atribución, creando un ecosistema híbrido saludable.
+2.2 One Page Love: La Economía de la Landing Page
+El repositorio One Page Love, curado por Rob Hope, representa la especialización del mercado hacia los sitios web de una sola página ("One Pagers"). En 2025, la capacidad de condensar información en una narrativa lineal es una habilidad crítica para la conversión en marketing digital, y este repositorio actúa como la biblioteca de referencia para este patrón de diseño.3
+Curaduría y Diversidad Tecnológica
+A diferencia de los repositorios masivos automatizados, One Page Love se distingue por una curaduría manual estricta. Cada plantilla listada, ya sea Me (para perfiles personales), Landed o Story, ha sido revisada para asegurar calidad visual y técnica.4
+El repositorio ha evolucionado para reflejar la fragmentación del ecosistema de herramientas. Ya no solo ofrece HTML plano; ahora incluye "starters" y clonables para plataformas modernas de diseño y desarrollo no-code y low-code como Framer, Webflow y Figma.6 Esto es vital para el diseñador híbrido de 2025 que puede prototipar en Figma y exportar a código, o desplegar directamente desde herramientas visuales.
+* Ejemplo de Integración: Plantillas como Najaf (Framer) o Kosuke (Webflow) permiten a los usuarios clonar proyectos enteros en sus respectivas plataformas, acelerando el flujo de trabajo de "diseño a producción" de semanas a horas.6
+2.3 Colorlib y TemplateMo: El Enfoque de Volumen y Nicho
+Para necesidades más específicas o tradicionales, repositorios como Colorlib y TemplateMo ofrecen un volumen masivo de recursos.
+* Colorlib: Dirigido por Aigars Silkalns, este repositorio es famoso por su integración profunda con el ecosistema Bootstrap. Plantillas como Robust demuestran cómo se pueden extender los componentes base de Bootstrap para crear interfaces ricas con sliders de ancho completo, calendarios de eventos y soporte de video nativo.8 Colorlib actualiza sus listas anualmente (ej. "Best Free HTML5 Website Templates 2025"), asegurando que los usuarios no descarguen código obsoleto o vulnerable.
+* TemplateMo: Con más de 600 plantillas CSS/HTML, este sitio cubre nichos específicos que a menudo son ignorados por los diseñadores de vanguardia, como sitios para industrias pesadas, logística o servicios locales tradicionales. Su enfoque en proporcionar archivos ZIP descargables directamente sin barreras de registro facilita el acceso rápido para desarrolladores que necesitan una solución inmediata.9
+________________
+3. La Revolución de la Utilidad: El Ecosistema Tailwind CSS
+Si HTML5 UP representa la tradición refinada, el ecosistema alrededor de Tailwind CSS representa la ruptura y la modernidad. Hacia 2025, Tailwind se ha consolidado no solo como un framework, sino como una metodología de desarrollo dominante. Esto ha generado una explosión de repositorios que ofrecen "Kits de UI" en lugar de plantillas rígidas, permitiendo una flexibilidad modular sin precedentes.
+3.1 FlyonUI: Sintetizando Semántica y Utilidad
+Uno de los desarrollos más interesantes en 2025 es FlyonUI. Este repositorio aborda una de las críticas comunes a Tailwind: la verbosidad de las clases HTML. FlyonUI ofrece una biblioteca de componentes de código abierto que encapsula patrones de Tailwind en estructuras semánticas más manejables.10
+Componentes y Accesibilidad
+FlyonUI proporciona más de 80 componentes gratuitos bajo licencia MIT, abarcando desde elementos básicos como botones y tarjetas hasta estructuras complejas como Timelines, Swipers y Tablas de Datos.10
+Un diferenciador clave es su enfoque en la accesibilidad (a11y). En un entorno web donde la exclusión digital es un riesgo legal y ético, FlyonUI asegura que sus componentes pre-construidos (como acordeones y modales) gestionen correctamente el foco del teclado y los atributos ARIA, ahorrando al desarrollador horas de auditoría y corrección.
+3.2 Preline UI y Flowbite: La Infraestructura Empresarial Gratuita
+Para proyectos de escala empresarial o aplicaciones SaaS (Software as a Service), los desarrolladores recurren a bibliotecas masivas como Preline UI y Flowbite.
+* Preline UI: Se destaca por su magnitud, ofreciendo más de 780 ejemplos de secciones y componentes. Su arquitectura está pensada para la construcción rápida de Landing Pages y Dashboards. Los ejemplos de código no son aislados; Preline ofrece bloques lógicos completos, como "Tablas de Precios", "Secciones de Héroe con captura de correo" y "Grids de características", todos construidos sobre Tailwind CSS y diseñados para ser copiados y pegados directamente en el proyecto.11
+* Flowbite: Este repositorio ha ganado una tracción inmensa (miles de estrellas en GitHub) al resolver el problema de la interactividad en Tailwind. Mientras que Tailwind es solo CSS, Flowbite proporciona la capa de JavaScript necesaria para que elementos como menús desplegables, carruseles táctiles y modales funcionen, manteniendo la filosofía de clases de utilidad.
+   * Licenciamiento MIT: La licencia MIT de Flowbite para su capa comunitaria es un habilitador crítico para startups, ya que permite la integración de estos componentes en productos comerciales cerrados sin las restricciones de atribución de Creative Commons.12
+3.3 Tailblocks y HyperUI: Filosofía "Copy-Paste" y Propiedad del Código
+Repositorios como Tailblocks y HyperUI operan bajo una filosofía distinta: la no-dependencia. En lugar de obligar al desarrollador a instalar un paquete npm que añade peso al proyecto ("vendor lock-in"), estos sitios funcionan como galerías visuales.
+El desarrollador selecciona un bloque (ej. un footer, una galería de e-commerce), y el sitio genera el código HTML con las clases de Tailwind correspondientes. Una vez copiado al proyecto, el código pertenece totalmente al desarrollador, permitiendo una personalización granular sin luchar contra estilos predefinidos en una hoja de estilos externa. Este enfoque "headless" (sin cabeza) en cuanto a estilos es una tendencia creciente en 2025, favoreciendo la mantenibilidad a largo plazo.13
+Característica
+	FlyonUI
+	Flowbite
+	Tailblocks
+	Enfoque
+	Componentes Semánticos
+	Interactividad JS + CSS
+	Bloques Visuales Estáticos
+	Instalación
+	Plugin / Paquete
+	Plugin / Paquete
+	Copy-Paste
+	Dependencia
+	Media
+	Alta (para interactividad)
+	Nula
+	Licencia
+	MIT
+	MIT (Comunidad)
+	MIT
+	Mejor Para
+	Prototipado Rápido
+	Apps Complejas
+	Landing Pages Personalizadas
+	________________
+4. El Estándar Industrial: Ecosistema Bootstrap 5 y Kits de UI
+A pesar del auge de las utilidades CSS, Bootstrap 5 mantiene su vigencia en 2025 como el estándar industrial para paneles de administración y sistemas internos. La eliminación de la dependencia de jQuery en sus versiones recientes ha modernizado su flujo de trabajo, haciéndolo compatible con frameworks reactivos como React y Vue.
+4.1 Tabler: La Excelencia en Dashboards Open Source
+Dentro del universo Bootstrap, Tabler destaca como un recurso excepcional. Es un kit de interfaz de usuario gratuito y de código abierto diseñado específicamente para construir paneles de administración y aplicaciones web de back-office.14
+* Riqueza de Componentes: Tabler no se limita a los componentes base de Bootstrap. Incluye extensiones para gráficos, mapas vectoriales y editores de texto enriquecido, todos estilizados coherentemente.
+* Calidad de Ingeniería: Construido con SCSS y siguiendo principios de diseño modular, Tabler permite a los desarrolladores activar solo las partes del framework que necesitan, optimizando el rendimiento. Su soporte nativo para "Modo Oscuro" es una característica indispensable en las interfaces de administración modernas.
+4.2 Start Bootstrap y Bootswatch: Personalización y Tematización
+* Start Bootstrap: Este repositorio es vital para desarrolladores que buscan puntos de partida confiables ("boilerplates"). Sus plantillas SB Admin y Freelancer son omnipresentes en la web. Start Bootstrap actualiza constantemente sus recursos para reflejar las últimas versiones del framework, garantizando seguridad y compatibilidad.15
+* Bootswatch: Ofrece una solución elegante al problema de la "uniformidad de Bootstrap". Proporciona archivos CSS de temas pre-compilados que reemplazan el estilo por defecto de Bootstrap. Con solo cambiar una línea de código (el enlace al archivo CSS), un sitio puede transformarse de un estilo corporativo genérico a uno con estética "Cyberpunk" o "Material Design", sin tocar el HTML.16
+4.3 Marketplaces Freemium: Creative Tim y ThemeWagon
+Repositorios como Creative Tim y ThemeWagon han profesionalizado la distribución de plantillas gratuitas.
+* Estrategia de Calidad: Aunque su modelo de negocio se basa en vender versiones "Pro", sus versiones gratuitas (como Material Dashboard o Argon) son funcionalmente completas y estéticamente superiores a muchas alternativas de pago. Estas empresas invierten en diseño UX/UI de alto nivel, lo que significa que incluso sus aportes gratuitos siguen guías de diseño estrictas (como Google Material Design).17
+* Verificación: ThemeWagon actúa como un curador, verificando que las plantillas gratuitas listadas estén libres de malware, enlaces rotos o código obsoleto, proporcionando una capa de seguridad adicional para el desarrollador corporativo.19
+________________
+5. Arquitecturas de Próxima Generación: Astro y Svelte
+El desarrollo web de vanguardia en 2025 se ha desplazado hacia arquitecturas que priorizan el rendimiento mediante la compilación y el renderizado estático inteligente. Los repositorios para Astro y Svelte son ahora recursos esenciales para desarrolladores que buscan métricas de rendimiento perfectas.
+5.1 Astro: La Arquitectura de Islas y el Rendimiento Extremo
+Astro se ha posicionado como la tecnología líder para sitios orientados a contenido (blogs, portafolios, documentación) debido a su capacidad de enviar "Cero JavaScript" al cliente por defecto.
+* Repositorio Oficial de Temas: El catálogo de temas de Astro es un recurso centralizado que ofrece "starters" de alta calidad. Temas como AstroWind combinan la potencia de Astro con la flexibilidad de Tailwind CSS. AstroWind es particularmente notable por venir pre-configurado con optimizaciones SEO, generación de sitemaps y soporte para RSS, ahorrando días de configuración técnica.20
+* Casos de Uso Específicos: Repositorios como AstroPaper (para blogs minimalistas) y AstroShip (para sitios de marketing SaaS) demuestran cómo la comunidad ha creado soluciones llave en mano que compiten con CMS tradicionales como WordPress en facilidad de uso, pero con una velocidad de carga infinitamente superior.21
+5.2 Svelte y SvelteKit: Eficiencia del Compilador
+Para aplicaciones web más interactivas, los repositorios de Svelte ofrecen plantillas que aprovechan la eficiencia del compilador de Svelte.
+* Svelte Themes y HTMLRev: Estos directorios actúan como agregadores de plantillas Svelte. Recursos como SvelteKit Landing Daisy integran bibliotecas de componentes como DaisyUI directamente en la arquitectura de SvelteKit.
+* Funcionalidad Avanzada: A diferencia de las plantillas HTML estáticas, los starters de Svelte (como SvelteKit Commerce o SvelteKit Static Blog) a menudo incluyen lógica de backend integrada, manejo de rutas, hidratación progresiva y gestión de estado. Esto permite a los desarrolladores saltar directamente a la lógica de negocio de la aplicación.23
+________________
+6. El Universo de los Snippets y Micro-Interacciones
+Más allá de las plantillas completas, la riqueza de la web moderna reside en los detalles: las micro-interacciones. Los repositorios de fragmentos de código (snippets) son laboratorios de creatividad donde se resuelven problemas específicos de UI.
+6.1 CodePen: El Laboratorio Social del Frontend
+CodePen es mucho más que un editor de código en línea; es el repositorio vivo de las tendencias de diseño web. En 2025, sirve como una biblioteca inagotable de patrones de diseño experimental y producción.
+* Innovación Comunitaria: Desarrolladores de élite publican "Pens" que demuestran las capacidades de las últimas APIs de CSS y JavaScript. Colecciones como "Menús de Navegación Experimentales", "Loaders CSS Puros" o "Tarjetas con Efecto de Vidrio (Glassmorphism)" permiten a los desarrolladores descubrir y adoptar tendencias visuales antes de que se estandaricen en frameworks grandes.26
+* Adaptabilidad: La naturaleza abierta de CodePen permite hacer "fork" (bifurcación) de cualquier fragmento, adaptarlo a las necesidades del proyecto y exportarlo. Es una fuente vital para elementos que requieren física compleja o animaciones que serían imposibles de lograr solo con frameworks estándar.29
+6.2 Uiverse.io: UI Open Source Comunitario
+Uiverse.io ha democratizado el acceso a elementos de UI de alta fidelidad. A diferencia de CodePen, que a menudo contiene experimentos, Uiverse se centra en elementos listos para producción.
+* Variedad y Formato: El repositorio alberga miles de botones, interruptores (toggles), tarjetas y loaders. Un aspecto destacado es que ofrece el código en múltiples formatos: CSS puro, Tailwind CSS, o incluso preprocesadores. Esto elimina la fricción de traducción de código para el desarrollador.
+* Licencia Permisiva: Todos los elementos en Uiverse son Open Source bajo licencia MIT. Esto es un diferenciador masivo, ya que permite a los desarrolladores integrar estos elementos visualmente impactantes en proyectos comerciales sin preocupaciones legales sobre derechos de autor o atribución obligatoria.31
+6.3 30 Seconds of Code y FreeFrontend
+* 30 Seconds of Code: Este repositorio cumple una función educativa y utilitaria. Ofrece una colección curada de snippets que resuelven problemas algorítmicos o de estilo en "30 segundos" de lectura. Es el recurso ideal para encontrar soluciones modernas a problemas clásicos (como el "clearfix" o el centrado vertical) utilizando las técnicas más recientes de CSS y ES6+.34
+* FreeFrontend: Actúa como un curador masivo, agregando los mejores trabajos de CodePen y otros sitios y organizándolos en categorías taxonómicas claras (ej. "Efectos de Texto CSS", "Formularios de Login HTML/CSS"). Es una herramienta de descubrimiento eficiente para cuando se necesita inspiración visual específica.36
+________________
+7. Activos Visuales: Iconografía e Ilustraciones Modernas
+La interfaz de usuario moderna depende intrínsecamente de activos visuales vectoriales que sean escalables y performantes. Los repositorios de 2025 han abandonado casi por completo las imágenes rasterizadas (JPG/PNG) para elementos de interfaz en favor de SVG.
+7.1 Sistemas de Iconos SVG y Fuentes
+* Tabler Icons y Heroicons: Representan la tendencia hacia iconos SVG de línea limpia y consistencia geométrica. Tabler Icons ofrece más de 5200 glifos gratuitos, lo que garantiza que un desarrollador rara vez tendrá que mezclar estilos de diferentes paquetes.
+* Flowbite Icons y Hugeicons: Estos sets están diseñados pensando en la integración con Tailwind, permitiendo manipular el tamaño, color y grosor del trazo directamente mediante clases de utilidad, lo que agiliza el flujo de trabajo de diseño en el navegador.12
+* Iconoir: Una biblioteca de código abierto con más de 1600 iconos que destaca por su soporte multiplataforma, ofreciendo componentes nativos para React, React Native y Figma, facilitando la paridad entre diseño y desarrollo.40
+7.2 Ilustraciones Personalizables
+El uso de ilustraciones genéricas de stock ha sido reemplazado por sistemas de ilustración personalizables.
+* unDraw: Creado por Katerina Limpitsouni, este repositorio revolucionó la web al ofrecer ilustraciones SVG de alta calidad que pueden adaptarse al color de marca del usuario en tiempo real antes de la descarga. Su licencia abierta (que permite uso comercial sin atribución) lo ha convertido en un pilar visual para startups y productos digitales.41
+* Alternativas de Estilo: Repositorios como PixelTrue, Glaze y Absurd Design ofrecen alternativas estéticas para marcas que buscan diferenciarse del estilo "corporativo tech" de unDraw, proporcionando desde ilustraciones isométricas hasta estilos de dibujo a mano alzada surrealistas.42
+________________
+8. Herramientas Generativas y de Layout
+Finalmente, el ecosistema se completa con herramientas que generan código de estructura (layout), cerrando la brecha entre el diseño visual y la codificación manual.
+* Generadores de CSS Grid: Herramientas como Griddy, Layoutit y el CSS Grid Generator de Sarah Drasner permiten a los desarrolladores diseñar rejillas complejas visualmente (arrastrando y soltando áreas) y exportar código CSS robusto y compatible. Estas herramientas son esenciales para implementar diseños asimétricos o revistas digitales que serían propensos a errores si se codificaran a mano.44
+* Visualización de Flexbox: Recursos interactivos en sitios como CSS-Tricks o generadores visuales ayudan a los desarrolladores a visualizar el comportamiento de las propiedades de alineación y distribución de espacio, reduciendo el ciclo de prueba y error en el navegador.46
+________________
+9. Conclusiones y Recomendaciones Estratégicas
+La investigación exhaustiva del panorama de repositorios web en 2025 permite extraer conclusiones claras sobre el estado del arte en el desarrollo frontend.
+1. La Madurez del Código Abierto: La calidad del código gratuito disponible hoy en día rivaliza, y a menudo supera, a las soluciones de pago de hace una década. Repositorios como HTML5 UP, Tabler y los ecosistemas de Tailwind demuestran que el modelo Open Source es un motor de innovación de calidad profesional.
+2. La Importancia de la Licencia: Para el desarrollador profesional, la distinción entre MIT (uso libre total) y Creative Commons Attribution (uso libre con crédito) es crítica. La elección del repositorio debe alinearse con los requisitos legales del proyecto final.
+3. Hibridación Tecnológica: La tendencia más fuerte es el uso híbrido. Los desarrolladores exitosos no se limitan a un solo repositorio; combinan la estructura de un tema de Astro, la estilística de Tailwind, los componentes interactivos de Flowbite y los detalles visuales de Uiverse y unDraw.
+Recomendación Final:
+Para maximizar la eficiencia en la creación de páginas web modernas, se recomienda adoptar un flujo de trabajo modular: utilizar Astro o Svelte como base arquitectónica por su rendimiento; integrar Tailwind CSS apoyado por kits como FlyonUI para la construcción rápida de interfaces; y recurrir a Uiverse y CodePen para inyectar personalidad y micro-interacciones únicas que diferencien el producto final. Este enfoque aprovecha lo mejor de cada repositorio, garantizando un resultado moderno, performante y visualmente impactante.
+Obras citadas
+1. 11+ Sites to Download Free HTML Templates - UIdeck, fecha de acceso: diciembre 3, 2025, https://uideck.com/blog/sites-to-download-free-html-templates
+2. HTML5 UP! Responsive HTML5 and CSS3 Site Templates, fecha de acceso: diciembre 3, 2025, https://html5up.net/
+3. One Page Love - One Page Website Inspiration and Templates, fecha de acceso: diciembre 3, 2025, https://onepagelove.com/
+4. Free One Page Templates, fecha de acceso: diciembre 3, 2025, https://onepagelove.com/templates/free-templates
+5. Me - Free Template Review and Demo - One Page Love, fecha de acceso: diciembre 3, 2025, https://onepagelove.com/me
+6. One Page Website Templates, fecha de acceso: diciembre 3, 2025, https://onepagelove.com/templates
+7. Appvilla - Free Template Review and Demo - One Page Love, fecha de acceso: diciembre 3, 2025, https://onepagelove.com/appvilla
+8. 25 Best Free HTML5 Website Templates 2025 - Colorlib, fecha de acceso: diciembre 3, 2025, https://colorlib.com/wp/free-html5-website-templates/
+9. 602+ Free HTML CSS Website Templates by TemplateMo, fecha de acceso: diciembre 3, 2025, https://templatemo.com/
+10. FlyonUI - Free Tailwind CSS UI Components Library, fecha de acceso: diciembre 3, 2025, https://flyonui.com/
+11. Free Tailwind CSS resources, starter pages & examples - Preline UI, fecha de acceso: diciembre 3, 2025, https://preline.co/examples.html
+12. Free and open-source SVG Icons - Flowbite, fecha de acceso: diciembre 3, 2025, https://flowbite.com/icons/
+13. 10 Free Tailwind CSS UI Kits & Component Libraries 2024 - Daily.dev, fecha de acceso: diciembre 3, 2025, https://daily.dev/blog/10-free-tailwind-css-ui-kits-and-component-libraries-2024
+14. 15+ Best Free Bootstrap UI Kits of 2025 - UIdeck, fecha de acceso: diciembre 3, 2025, https://uideck.com/blog/bootstrap-ui-kits
+15. Start Bootstrap: Free Bootstrap Themes, Templates, Snippets, and Guides, fecha de acceso: diciembre 3, 2025, https://startbootstrap.com/
+16. 9 Killer Resources To Rock Your Next Bootstrap Project | The Jotform Blog, fecha de acceso: diciembre 3, 2025, https://www.jotform.com/blog/10-killer-resources-to-rock-your-next-bootstrap-project-77553/
+17. 10+ Free Tailwind CSS Templates & Resources Examples for 2025 - Creative Tim, fecha de acceso: diciembre 3, 2025, https://www.creative-tim.com/blog/web-development/free-tailwind-css-templates-resources/
+18. 81+ Bootstrap Free Themes and Templates: Download @ Creative Tim, fecha de acceso: diciembre 3, 2025, https://www.creative-tim.com/bootstrap-themes/free
+19. Bootstrap 5 Templates - Free Bootstrap Themes for Responsive & Optimized HTML5 Websites - ThemeWagon, fecha de acceso: diciembre 3, 2025, https://themewagon.com/theme-framework/bootstrap-5/
+20. Themes - Astro, fecha de acceso: diciembre 3, 2025, https://astro.build/themes/
+21. Top 10 free Astro themes to use in 2024 | CloudCannon, fecha de acceso: diciembre 3, 2025, https://cloudcannon.com/blog/top-10-free-astro-themes-to-use-in-2024/
+22. Astro Starter Templates & Themes - Vercel, fecha de acceso: diciembre 3, 2025, https://vercel.com/templates/astro
+23. Svelte Starter Templates & Themes | Vercel, fecha de acceso: diciembre 3, 2025, https://vercel.com/templates/svelte
+24. Free Svelte Templates & Themes - HTMLrev, fecha de acceso: diciembre 3, 2025, https://htmlrev.com/free-svelte-templates.html
+25. Svelte Themes | Free Svelte Templates, fecha de acceso: diciembre 3, 2025, https://sveltethemes.dev/
+26. CodePen: Online Code Editor and Front End Web Developer Community, fecha de acceso: diciembre 3, 2025, https://codepen.io/
+27. 10 Cool Codepen Demos - January 2025 - Alvaro Montoro, fecha de acceso: diciembre 3, 2025, https://alvaromontoro.com/10-cool-codepen-demos/2025/01/
+28. Top Pens of 2024 on CodePen, fecha de acceso: diciembre 3, 2025, https://codepen.io/2024/popular/pens/
+29. 30+ Codepen's that you will want to add in your Next Frontend Project | by Shahzaib Khan, fecha de acceso: diciembre 3, 2025, https://medium.com/@skhans/30-codepens-that-you-will-want-to-add-in-your-next-frontend-project-665b960daf21
+30. I created some CSS navigation bar designs - Reddit, fecha de acceso: diciembre 3, 2025, https://www.reddit.com/r/css/comments/rtmmsq/i_created_some_css_navigation_bar_designs/
+31. uiverse-io/galaxy: The largest Open-Source UI Library! Community-made and free to use. Made with either CSS or Tailwind. - GitHub, fecha de acceso: diciembre 3, 2025, https://github.com/uiverse-io/galaxy
+32. Uiverse | The Largest Library of Open-Source UI elements, fecha de acceso: diciembre 3, 2025, https://uiverse.io/
+33. The Largest Library of Open-Source UI elements - Uiverse, fecha de acceso: diciembre 3, 2025, https://uiverse.io/legal/fair-use
+34. 30 Seconds Of Knowledge, fecha de acceso: diciembre 3, 2025, https://www.30secondsofknowledge.com/
+35. How to Utilize 30 Seconds of Code for Your CSS Snippet Needs - fxis.ai, fecha de acceso: diciembre 3, 2025, https://fxis.ai/edu/how-to-utilize-30-seconds-of-code-for-your-css-snippet-needs/
+36. Free Code Snippets for Bootstrap, Tailwind CSS, Material UI & Bulma - FreeFrontend.dev, fecha de acceso: diciembre 3, 2025, https://freefrontend.dev/code/
+37. FreeFrontend.dev: Freemium Resources for Front End Developers, fecha de acceso: diciembre 3, 2025, https://freefrontend.dev/
+38. Hugeicons – 40,000+ Free & Pro Icons for Designers & Developers, fecha de acceso: diciembre 3, 2025, https://hugeicons.com/
+39. 4950+ free vector icons for web design - Tabler Icons, fecha de acceso: diciembre 3, 2025, https://tabler.io/icons
+40. Iconoir | Free Icons, fecha de acceso: diciembre 3, 2025, https://iconoir.com/
+41. unDraw - Open source illustrations for any idea, fecha de acceso: diciembre 3, 2025, https://undraw.co/
+42. 25+ Free Open-Source Illustrations Library - Toolfolio, fecha de acceso: diciembre 3, 2025, https://toolfolio.io/productive-value/free-open-source-illustrations-library
+43. Top 100 Websites for Free and High-Quality Vector Illustrations (2025 Ultimate Edition), fecha de acceso: diciembre 3, 2025, https://getillustrations.com/blog/top-100-websites-for-free-high-quality-vector-illustrations-2025-ultimate-edition/
+44. 11 Best CSS Grid Layout Generators For 2025 - LambdaTest, fecha de acceso: diciembre 3, 2025, https://www.lambdatest.com/blog/best-css-grid-layout-generators/
+45. I built a free CSS Grid Generator to create responsive layouts visually (no signup, no code), fecha de acceso: diciembre 3, 2025, https://www.reddit.com/r/csshelp/comments/1miv6d1/i_built_a_free_css_grid_generator_to_create/
+46. CSS Flexbox Layout Guide, fecha de acceso: diciembre 3, 2025, https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+47. Ten modern layouts in one line of CSS | Articles - web.dev, fecha de acceso: diciembre 3, 2025, https://web.dev/articles/one-line-layouts
